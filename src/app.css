@@ -45,115 +45,24 @@ img {
 	position: relative;
 	font-family: var(--gg-font-display);
 	font-weight: 800;
-	/* Fluid but restrained: scales with viewport, capped so it never stretches
-	   the full width. em letter-spacing keeps the tight look at every size. */
-	font-size: clamp(3rem, 11vw, 6rem);
+	/* Big, bold, and standout. Fluid but capped so it never spans the page.
+	   em letter-spacing keeps the tight look identical on mobile and desktop. */
+	font-size: clamp(4rem, 15vw, 8rem);
 	letter-spacing: -0.06em;
 	line-height: 1;
-	color: #d6d6d6;
-	/* Green chromatic offset only — sharp at rest (no resting blur). */
-	text-shadow: -0.03em 0.025em 0.01em rgba(127, 176, 105, 0.7);
-	transform-origin: center;
-	animation: gg-glitch 1.4s steps(1, jump-none) 1.4s 1 both;
+	color: #f2f2f2;
+	/* Hard offset green shadow — a chunky 3D block look (static, no animation). */
+	text-shadow:
+		0.04em 0.04em 0 #7fb069,
+		0.08em 0.08em 0 rgba(127, 176, 105, 0.5);
 }
 
-/* One-shot glitch-in: invisible → tear/jitter → settle. */
-@keyframes gg-glitch {
-	0% {
-		opacity: 0;
-		transform: translate(0, 0);
-		clip-path: inset(0 0 0 0);
-	}
-	10% {
-		opacity: 1;
-		transform: translate(-9px, 3px);
-		clip-path: inset(0 60% 0 0);
-		text-shadow: -0.09em 0.07em 0.01em rgba(127, 176, 105, 1);
-	}
-	22% {
-		transform: translate(10px, -4px);
-		clip-path: inset(0 0 0 62%);
-	}
-	34% {
-		transform: translate(-6px, 2px);
-		clip-path: inset(45% 0 25% 0);
-		text-shadow: -0.11em 0.08em 0.01em rgba(127, 176, 105, 1);
-	}
-	46% {
-		transform: translate(5px, -1px);
-		clip-path: inset(10% 0 55% 0);
-	}
-	58% {
-		transform: translate(-3px, 1px);
-		clip-path: inset(0 30% 0 20%);
-	}
-	70% {
-		transform: translate(2px, 0);
-		clip-path: inset(0 0 0 0);
-	}
-	100% {
-		opacity: 1;
-		transform: translate(0, 0);
-		clip-path: inset(0 0 0 0);
-		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
-	}
-}
-
-/* Gate page: constant glitching — a short cycle that never rests. Higher
-   specificity so it overrides the one-shot load glitch. */
-.gg-wordmark.gg-wordmark--loop {
-	animation: gg-glitch-loop 1.3s steps(1, jump-none) infinite both;
-}
-
-@keyframes gg-glitch-loop {
-	0% {
-		transform: translate(0, 0);
-		clip-path: inset(0 0 0 0);
-		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
-	}
-	12% {
-		transform: translate(-9px, 3px);
-		clip-path: inset(0 60% 0 0);
-		text-shadow: -0.09em 0.07em 0.01em rgba(127, 176, 105, 1);
-	}
-	24% {
-		transform: translate(10px, -4px);
-		clip-path: inset(0 0 0 62%);
-	}
-	36% {
-		transform: translate(-6px, 2px);
-		clip-path: inset(45% 0 25% 0);
-		text-shadow: -0.11em 0.08em 0.01em rgba(127, 176, 105, 1);
-	}
-	48% {
-		transform: translate(5px, -1px);
-		clip-path: inset(10% 0 55% 0);
-	}
-	60% {
-		transform: translate(-3px, 1px);
-		clip-path: inset(0 30% 0 20%);
-	}
-	72% {
-		transform: translate(4px, -2px);
-		clip-path: inset(30% 0 40% 0);
-	}
-	84% {
-		transform: translate(-2px, 1px);
-		clip-path: inset(0 20% 0 40%);
-	}
-	100% {
-		transform: translate(0, 0);
-		clip-path: inset(0 0 0 0);
-		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
-	}
-}
+/* The gate page uses the same static treatment. */
 
 @media (prefers-reduced-motion: reduce) {
-	.gg-wordmark,
-	.gg-wordmark.gg-wordmark--loop {
-		animation: none;
-		opacity: 1;
-		transform: none;
-		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
+	.gg-wordmark {
+		text-shadow:
+			0.04em 0.04em 0 #7fb069,
+			0.08em 0.08em 0 rgba(127, 176, 105, 0.5);
 	}
 }

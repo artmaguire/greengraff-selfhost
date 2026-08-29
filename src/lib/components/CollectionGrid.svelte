@@ -116,7 +116,7 @@
 			to bottom,
 			transparent 0,
 			transparent 2px,
-			rgb(0 0 0 / 22%) 3px,
+			rgb(0 0 0 / 18%) 3px,
 			transparent 4px
 		);
 		opacity: 0.5;
