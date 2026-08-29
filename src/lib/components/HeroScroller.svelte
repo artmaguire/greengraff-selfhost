@@ -90,8 +90,8 @@
 			to bottom,
 			transparent 0,
 			transparent 2px,
-			rgba(0, 0, 0, 0.28) 3px,
-			transparent 4px
+			rgb(0 0 0 / 15%) 3px,
+			transparent 3px
 		);
 		opacity: 0.5;
 		transition: opacity 0.3s ease;
@@ -107,15 +107,19 @@
 		overflow: hidden;
 		border-radius: 1.25rem;
 		background: #171717;
-		box-shadow:
-			inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-			inset 0 0 26px rgba(127, 176, 105, 0.14),
-			0 10px 30px rgba(0, 0, 0, 0.45);
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 		transition: transform 0.3s ease;
 	}
 	.hero-card:focus-visible {
 		outline: 2px solid rgba(127, 176, 105, 0.7);
 		outline-offset: 2px;
+	}
+	/* Image fills the card edge-to-edge (no inner frame/letterboxing). */
+	.hero-card img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	/* Mobile: near-full-width portrait-ish cards, one per swipe. */

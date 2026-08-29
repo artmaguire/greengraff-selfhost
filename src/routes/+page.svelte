@@ -122,10 +122,7 @@
 	<main bind:this={mainEl} class="empty-stage">
 		<div class="empty-scan" aria-hidden="true"></div>
 		<div class="empty-inner">
-			<h1
-				class="gg-wordmark select-none text-6xl leading-none sm:text-8xl"
-				style="font-family: var(--gg-font-display); font-weight: 800; letter-spacing: -0.07em; text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75), 0.035em -0.03em 0.01em rgba(150, 120, 230, 0.12);"
-			>
+			<h1 class="gg-wordmark select-none">
 				{APP_NAME}
 			</h1>
 			<Countdown
@@ -140,10 +137,7 @@
 {:else}
 	<main bind:this={mainEl} class="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6">
 		<header class="mb-14 flex flex-col items-center gap-12 text-center">
-		<h1
-			class="gg-wordmark select-none text-6xl leading-none sm:text-8xl md:text-9xl"
-			style="font-family: var(--gg-font-display); font-weight: 800; letter-spacing: -0.07em; text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75), 0.035em -0.03em 0.01em rgba(150, 120, 230, 0.12);"
-		>
+		<h1 class="gg-wordmark select-none">
 			{APP_NAME}
 		</h1>
 		<Countdown

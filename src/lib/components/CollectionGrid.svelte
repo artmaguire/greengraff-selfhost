@@ -116,8 +116,8 @@
 			to bottom,
 			transparent 0,
 			transparent 2px,
-			rgba(0, 0, 0, 0.28) 3px,
-			transparent 4px
+			rgb(0 0 0 / 15%) 3px,
+			transparent 3px
 		);
 		opacity: 0.5;
 		transition: opacity 0.3s ease;

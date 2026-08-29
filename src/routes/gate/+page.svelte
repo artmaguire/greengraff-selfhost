@@ -15,10 +15,7 @@
 
 <main class="gate" class:granting={granted}>
 	<div class="gate-inner">
-		<h1
-			class="gg-wordmark select-none text-6xl leading-none sm:text-7xl"
-			style="font-family: var(--gg-font-display); font-weight: 800; letter-spacing: -0.09em;"
-		>
+		<h1 class="gg-wordmark select-none">
 			{APP_NAME}
 		</h1>
 

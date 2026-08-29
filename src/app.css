@@ -43,11 +43,17 @@ img {
    a ~5s loop. */
 .gg-wordmark {
 	position: relative;
+	font-family: var(--gg-font-display);
+	font-weight: 800;
+	/* Fluid size + em letter-spacing scale together, so the tight “letters
+	   touching” look is identical on mobile and desktop (no gaps). */
+	font-size: clamp(3.5rem, 18vw, 9rem);
+	letter-spacing: -0.07em;
+	line-height: 1;
 	color: #d1d1d1;
-	filter: blur(0.6px);
-	text-shadow:
-		-0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75),
-		0.035em -0.03em 0.01em rgba(150, 120, 230, 0.65);
+	filter: blur(0.3px);
+	/* Green chromatic offset only (blue channel removed). */
+	text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
 	transform-origin: center;
 	animation: gg-glitch 1.4s steps(1, jump-none) 1.4s 1 both;
 }
@@ -63,9 +69,7 @@ img {
 		opacity: 1;
 		transform: translate(-9px, 3px);
 		clip-path: inset(0 60% 0 0);
-		text-shadow:
-			-0.09em 0.07em 0.01em rgba(127, 176, 105, 1),
-			0.09em -0.07em 0.01em rgba(150, 120, 230, 0.95);
+		text-shadow: -0.09em 0.07em 0.01em rgba(127, 176, 105, 1);
 	}
 	22% {
 		transform: translate(10px, -4px);
@@ -74,9 +78,7 @@ img {
 	34% {
 		transform: translate(-6px, 2px);
 		clip-path: inset(45% 0 25% 0);
-		text-shadow:
-			-0.11em 0.08em 0.01em rgba(127, 176, 105, 1),
-			0.11em -0.08em 0.01em rgba(150, 120, 230, 1);
+		text-shadow: -0.11em 0.08em 0.01em rgba(127, 176, 105, 1);
 	}
 	46% {
 		transform: translate(5px, -1px);
@@ -94,9 +96,7 @@ img {
 		opacity: 1;
 		transform: translate(0, 0);
 		clip-path: inset(0 0 0 0);
-		text-shadow:
-			-0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75),
-			0.035em -0.03em 0.01em rgba(150, 120, 230, 0.65);
+		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
 	}
 }
 
@@ -110,16 +110,12 @@ img {
 	0% {
 		transform: translate(0, 0);
 		clip-path: inset(0 0 0 0);
-		text-shadow:
-			-0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75),
-			0.035em -0.03em 0.01em rgba(150, 120, 230, 0.65);
+		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
 	}
 	12% {
 		transform: translate(-9px, 3px);
 		clip-path: inset(0 60% 0 0);
-		text-shadow:
-			-0.09em 0.07em 0.01em rgba(127, 176, 105, 1),
-			0.09em -0.07em 0.01em rgba(150, 120, 230, 0.95);
+		text-shadow: -0.09em 0.07em 0.01em rgba(127, 176, 105, 1);
 	}
 	24% {
 		transform: translate(10px, -4px);
@@ -128,9 +124,7 @@ img {
 	36% {
 		transform: translate(-6px, 2px);
 		clip-path: inset(45% 0 25% 0);
-		text-shadow:
-			-0.11em 0.08em 0.01em rgba(127, 176, 105, 1),
-			0.11em -0.08em 0.01em rgba(150, 120, 230, 1);
+		text-shadow: -0.11em 0.08em 0.01em rgba(127, 176, 105, 1);
 	}
 	48% {
 		transform: translate(5px, -1px);
@@ -151,9 +145,7 @@ img {
 	100% {
 		transform: translate(0, 0);
 		clip-path: inset(0 0 0 0);
-		text-shadow:
-			-0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75),
-			0.035em -0.03em 0.01em rgba(150, 120, 230, 0.65);
+		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
 	}
 }
 
@@ -163,8 +155,6 @@ img {
 		animation: none;
 		opacity: 1;
 		transform: none;
-		text-shadow:
-			-0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75),
-			0.035em -0.03em 0.01em rgba(150, 120, 230, 0.65);
+		text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
 	}
 }
