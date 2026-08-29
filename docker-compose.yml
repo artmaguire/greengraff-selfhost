@@ -1,0 +1,36 @@
+services:
+  greengraff:
+    build: .
+    container_name: greengraff
+    restart: unless-stopped
+
+    # Run as your host's user:group so the mounted ./data is writable and
+    # files aren't owned by root. (Your server: uid 1000, docker gid 1001.)
+    user: '${PUID:-1000}:${PGID:-1001}'
+
+    # Secrets + config live in .env (never committed). See .env.example.
+    env_file:
+      - .env
+
+    environment:
+      # Fixed internal paths (mapped to the volume below) — keep as-is.
+      DATA_DIR: /app/data/collections
+      CACHE_DIR: /app/data/cache
+      BACKUP_DIR: /app/data/backups
+      STAGING_DIR: /app/data/staging
+      FEATURED_HISTORY_FILE: /app/data/featured.json
+
+    # Published so the reverse proxy can reach it at <server-ip>:3000.
+    # Change the host port with GG_PORT if 3000 is taken.
+    ports:
+      - '${GG_PORT:-3000}:3000'
+
+    volumes:
+      # Persistent app data (downloaded photos, cache, backups, history).
+      - ./data:/app/data
+
+    # Sensible resource guardrail for image processing.
+    deploy:
+      resources:
+        limits:
+          memory: 1g
