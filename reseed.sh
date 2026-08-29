@@ -1,28 +1,27 @@
 #!/usr/bin/env bash
-# Re-seed greengraff from Immich as if freshly launched this month.
-# Run:  sudo bash /DATA/Downloads/greengraff/reseed.sh
+# Fresh launch: reset featured history + clear collections so greengraff
+# re-syncs all albums from scratch (full 10 per album / 5 favourites).
+# Run:  sudo bash /DATA/Downloads/reseed.sh
 set -euo pipefail
 cd /DATA/docker/greengraff
 
-echo "==> Clearing stale collection/cache/staging data…"
+echo "==> Clearing collections, cache, staging, and featured history…"
 rm -rf data/collections/* data/cache/* data/staging/* data/featured.json 2>/dev/null || true
 mkdir -p data/collections data/cache data/staging data/backups
 chown -R 1000:1001 data
 
-echo "==> Restarting container (picks up new ORIGIN + runs initial Immich sync)…"
-docker compose up -d
+echo "==> Rebuilding + starting (bootstrap will do a full Immich sync)…"
+docker compose up -d --build
+docker image prune -f >/dev/null 2>&1 || true
 
-echo "==> Waiting for the initial sync to run…"
-for i in $(seq 1 24); do
+echo "==> Waiting for the initial sync…"
+prev=-1
+for i in $(seq 1 30); do
   sleep 5
   n=$(find data/collections -type f 2>/dev/null | wc -l)
-  echo "   [$((i*5))s] photos downloaded so far: $n"
-  # Stop early once photos are present and the count settles.
-  if [ "$n" -gt 0 ]; then
-    prev="${prev:-0}"
-    [ "$n" = "$prev" ] && break
-    prev="$n"
-  fi
+  echo "   [$((i*5))s] photos so far: $n"
+  if [ "$n" -gt 0 ] && [ "$n" = "$prev" ]; then break; fi
+  prev="$n"
 done
 
 echo ""
@@ -30,7 +29,3 @@ echo "==> Collections now:"
 for d in data/collections/*/; do
   [ -d "$d" ] && echo "   $(basename "$d"): $(ls "$d" 2>/dev/null | wc -l) photos"
 done
-
-echo ""
-echo "==> Recent logs:"
-docker compose logs --tail=25 greengraff 2>/dev/null | grep -iE "immich|sync|warmed|scheduler|rotation|download" || docker compose logs --tail=25 greengraff

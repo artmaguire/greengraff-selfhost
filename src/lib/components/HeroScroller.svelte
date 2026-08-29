@@ -90,8 +90,8 @@
 			to bottom,
 			transparent 0,
 			transparent 2px,
-			rgb(0 0 0 / 15%) 3px,
-			transparent 3px
+			rgb(0 0 0 / 22%) 3px,
+			transparent 4px
 		);
 		opacity: 0.5;
 		transition: opacity 0.3s ease;

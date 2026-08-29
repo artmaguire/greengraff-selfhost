@@ -45,15 +45,14 @@ img {
 	position: relative;
 	font-family: var(--gg-font-display);
 	font-weight: 800;
-	/* Fluid size + em letter-spacing scale together, so the tight “letters
-	   touching” look is identical on mobile and desktop (no gaps). */
-	font-size: clamp(3.5rem, 18vw, 9rem);
-	letter-spacing: -0.07em;
+	/* Fluid but restrained: scales with viewport, capped so it never stretches
+	   the full width. em letter-spacing keeps the tight look at every size. */
+	font-size: clamp(3rem, 11vw, 6rem);
+	letter-spacing: -0.06em;
 	line-height: 1;
-	color: #d1d1d1;
-	filter: blur(0.3px);
-	/* Green chromatic offset only (blue channel removed). */
-	text-shadow: -0.035em 0.03em 0.01em rgba(127, 176, 105, 0.75);
+	color: #d6d6d6;
+	/* Green chromatic offset only — sharp at rest (no resting blur). */
+	text-shadow: -0.03em 0.025em 0.01em rgba(127, 176, 105, 0.7);
 	transform-origin: center;
 	animation: gg-glitch 1.4s steps(1, jump-none) 1.4s 1 both;
 }
