@@ -8,9 +8,8 @@ node_modules/
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Runtime data — user photos, generated caches, backups
-/data/cache/
-/data/backups/
-/data/staging/
-/data/featured.json
-# Keep sample images tracked, ignore everything else the app writes
+# Runtime data — user photos, generated caches, backups, staging, history.
+# Everything under data/ is created/managed at runtime and must never be
+# committed (contains personal photos). Keep the folder present via .gitkeep.
+/data/*
+!/data/.gitkeep
