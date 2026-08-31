@@ -5,6 +5,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+!.env.staging.example
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
@@ -13,3 +14,5 @@ vite.config.ts.timestamp-*
 # committed (contains personal photos). Keep the folder present via .gitkeep.
 /data/*
 !/data/.gitkeep
+# Staging instance's separate data dir — never commit.
+/data-staging/

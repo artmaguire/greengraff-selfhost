@@ -1,0 +1,42 @@
+## greengraff — STAGING / test instance (LAN-only).
+##
+## Fully isolated from production:
+##   - separate container name, image, data dir, env file
+##   - published only on the LAN (192.168.0.119:3001), never via the proxy
+##
+## Usage on the server:
+##   docker compose -f docker-compose.staging.yml --env-file .env.staging up -d --build
+##
+## Nothing here touches the production container or ./data.
+services:
+  greengraff-staging:
+    build: .
+    image: greengraff-staging
+    container_name: greengraff-staging
+    restart: unless-stopped
+
+    user: '${PUID:-1000}:${PGID:-1001}'
+
+    env_file:
+      - .env.staging
+
+    environment:
+      DATA_DIR: /app/data/collections
+      CACHE_DIR: /app/data/cache
+      BACKUP_DIR: /app/data/backups
+      STAGING_DIR: /app/data/staging
+      FEATURED_HISTORY_FILE: /app/data/featured.json
+
+    # Bind to the LAN IP only, on a different port — reachable from your
+    # network for testing, but never wired into the public reverse proxy.
+    ports:
+      - '${STAGING_BIND:-192.168.0.119}:${STAGING_PORT:-3001}:3000'
+
+    volumes:
+      # SEPARATE data dir so staging never touches production photos/cache.
+      - ./data-staging:/app/data
+
+    deploy:
+      resources:
+        limits:
+          memory: 1g
