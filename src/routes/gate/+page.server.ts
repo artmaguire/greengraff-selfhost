@@ -45,11 +45,17 @@ export const actions: Actions = {
 
 		// Success — clear the client's failure record and issue the cookie.
 		clearAttempts(key);
+		// Only mark the cookie Secure on real HTTPS. On plain-HTTP LAN/testing
+		// a Secure cookie is silently dropped by the browser, which would leave
+		// the user stuck at the gate. Honour the proxy's forwarded proto too.
+		const isHttps =
+			url.protocol === 'https:' ||
+			request.headers.get('x-forwarded-proto')?.split(',')[0].trim() === 'https';
 		cookies.set(cookieName(), authCookieValue(), {
 			path: '/',
 			httpOnly: true,
 			sameSite: 'lax',
-			secure: true,
+			secure: isHttps,
 			maxAge: 60 * 60 * 24 * 90 // 90 days
 		});
 
